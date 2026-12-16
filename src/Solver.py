@@ -1,6 +1,24 @@
 import re , os , sys
 import argparse , subprocess, json
 
+from pathlib import Path
+
+###### Gestion des chemins d'accès ######
+
+# Racine du projet (Ex. home/ange chez Marie-Ange)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# Variables pour les différents répertoires du projet
+ORIGINAL_PBS_DIR = PROJECT_ROOT / "original_pbs"
+ABSD_DIR = PROJECT_ROOT / "ABSd"
+RESULTS_DIR = PROJECT_ROOT / "results"
+
+# Chemin vers Fast Downward (vérifier que ça marche pour tout le monde)
+FD_PATH = Path(__file__).resolve().parent.parent.parent / "fast-downward-26.6" / "fast-downward.py"
+
+
+###### Debut du fichier principal ######
+
 
 def runFD (domain, problem, FDpath, FDparameter):
     #seq-opt-lmcut
@@ -169,14 +187,13 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    # sorry i hard coded these paths, please replace with your own path to this folder
-    originalDomain = f"/home/ange/OR-problems-within-IPC-Benchmarks/original_pbs/{args.domain}/domain.pddl"
-    abstractDomain = f"/home/ange/OR-problems-within-IPC-Benchmarks/ABSd/{args.domain}/domain.pddl"
-    problem = f"/home/ange/OR-problems-within-IPC-Benchmarks/original_pbs/{args.domain}/pb{args.problem}.pddl"
-    FDpath="/home/ange/fast-downward/fast-downward.py"
+    originalDomain = f"{ORIGINAL_PBS_DIR}/{args.domain}/domain.pddl"
+    abstractDomain = f"{ABSD_DIR}/{args.domain}/domain.pddl"
+    problem = f"{ORIGINAL_PBS_DIR}/{args.domain}/pb{args.problem}.pddl"
+    #FDpath="/home/ange/fast-downward/fast-downward.py"
 
     # Etape A
-    mesuresEtapeA = runFD(abstractDomain, problem, FDpath, args.FDparameter)
+    mesuresEtapeA = runFD(abstractDomain, problem, FD_PATH, args.FDparameter)
 
 
     # Etape B

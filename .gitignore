@@ -2,3 +2,5 @@ bin
 *.txt
 *.sas
 tests
+/.venv/
+/src/__pycache__/
